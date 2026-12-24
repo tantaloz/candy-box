@@ -1,0 +1,380 @@
+/* 全画面で共通: 色、文字、ボタンなどの部品 */
+
+@font-face {
+    font-family: "M PLUS Rounded 1c";
+    font-weight: 800;
+    font-display: swap;
+    src: url("../assets/fonts/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Oooh Baby";
+    font-display: swap;
+    src: url("../assets/fonts/oooh-baby-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+    /* コンセプトカラー */
+    --navy: #000066;
+    --blue: #364e96;
+    --coral: coral;
+    --wine: #990033;
+    --sky: #ddeeff;
+
+    --text: #23263a;
+    --muted: #5d627b;
+    --line: #d5daea;
+    --paper: #fff;
+    --background: #f4f7fc;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgb(0 0 102 / .08);
+
+    /* 日本語は端末にある書体を使い、通信を増やさない */
+    --font: "Hiragino Sans", "BIZ UDPGothic", "Noto Sans CJK JP", Meiryo, sans-serif;
+    --font-round: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Noto Sans CJK JP", Meiryo, sans-serif;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font: 16px/1.7 var(--font);
+    overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    font-family: var(--font-round);
+    line-height: 1.4;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: var(--blue);
+}
+
+img,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+iframe {
+    display: block;
+    border: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+}
+
+/* ---- 入力欄 ---- */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+input:not([type="radio"], [type="checkbox"], [type="range"], [type="file"]),
+textarea,
+select {
+    width: 100%;
+    padding: .5em .8em;
+    border: 1px solid #aab3d0;
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+textarea {
+    display: block;
+    min-height: 5em;
+    resize: vertical;
+}
+
+::placeholder {
+    color: #767c95;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--blue);
+}
+
+/* ---- ボタン ---- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4em;
+    min-height: 44px;
+    padding: .4em 1.4em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blue);
+    box-shadow: 0 3px 0 var(--navy);
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s, filter .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.btn:disabled {
+    background: #c3c9dc;
+    box-shadow: none;
+    transform: none;
+    filter: none;
+    cursor: default;
+}
+
+/* いちばん押してほしいボタン */
+.btn.main {
+    background: var(--coral);
+    box-shadow: 0 3px 0 #d3582a;
+    color: var(--navy);
+}
+
+.btn.sub {
+    border: 2px solid var(--blue);
+    background: var(--paper);
+    box-shadow: none;
+    color: var(--blue);
+}
+
+/* 削除など、取り消せない操作 */
+.btn.danger {
+    border: 2px solid var(--wine);
+    background: var(--paper);
+    box-shadow: none;
+    color: var(--wine);
+}
+
+.btn.small {
+    min-height: 32px;
+    padding: .1em 1em;
+    font-size: .8rem;
+}
+
+.btn.big {
+    min-height: 56px;
+    padding: .4em 2em;
+    font-size: 1.25rem;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8em;
+    align-items: center;
+}
+
+/* ---- まとまり ---- */
+
+.card {
+    padding: 1.4em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.note {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* ---- クリッカーの選択肢 ---- */
+
+/* 選択肢の色。グラフの色（js/result-view.js）と合わせている */
+.letters > :nth-child(1) { --letter: tomato; }
+.letters > :nth-child(2) { --letter: skyblue; }
+.letters > :nth-child(3) { --letter: goldenrod; }
+.letters > :nth-child(4) { --letter: green; }
+.letters > :nth-child(5) { --letter: purple; }
+.letters > :nth-child(6) { --letter: brown; }
+.letters > :nth-child(7) { --letter: gray; }
+
+.letter {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border: 3px solid var(--letter);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--navy);
+    font: 800 1rem/1 var(--font-round);
+}
+
+.choices {
+    display: grid;
+    gap: .7em;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: .8em;
+    width: 100%;
+    min-height: 56px;
+    padding: .5em 1em;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+
+.choice:hover {
+    border-color: var(--coral);
+}
+
+.choice.selected {
+    border-color: var(--coral);
+    background: #fff1eb;
+    box-shadow: 0 0 0 2px var(--coral);
+    font-weight: bold;
+}
+
+/* ---- 投票結果（Contents/_result.php） ---- */
+
+.result h2 {
+    font-size: 1.5rem;
+}
+
+.result h2 small {
+    color: var(--muted);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+#question {
+    margin: .3em 0 1em;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.scales {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.scales td {
+    padding: .3em .5em;
+    border-bottom: 1px solid var(--line);
+}
+
+.scales td:first-child {
+    width: 3em;
+}
+
+.scales td:last-child {
+    color: var(--navy);
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.chart {
+    position: relative;
+    height: 340px;
+    margin-top: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* アンケートの集計 */
+#inventoryResult {
+    background: var(--paper);
+    text-align: center;
+}
+
+#inventoryResult .chart {
+    height: 400px;
+}
+
+#inventoryResult:fullscreen {
+    padding: 2em;
+    font-size: 1.4rem;
+    overflow: auto;
+}
+
+#inventoryResult:fullscreen .chart {
+    height: 65vh;
+}
+
+#resultTotal {
+    color: var(--wine);
+    font-weight: bold;
+}
+
+#resultTable {
+    margin: 1em auto 0;
+}
+
+#resultTable td {
+    padding: .3em 1em;
+    text-align: left;
+}
+
+#resultTable tr:first-child {
+    color: var(--muted);
+    font-size: .85em;
+}
+
+/* コメントに引いた下線 */
+u {
+    text-decoration: underline var(--coral) .16em;
+    text-underline-offset: .2em;
+}

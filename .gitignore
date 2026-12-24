@@ -1,0 +1,14 @@
+# 認証情報
+teachApp/config/config.php
+.htpasswd
+
+# アプリが利用者ごとに自動生成する回答用ページ。決まったファイル以外は、どんな名前でもGitに入れない
+/la-bo.work/teach/clicker/*
+/la-bo.work/teach/inventory/*
+/la-bo.work/teach/board/*
+!/la-bo.work/teach/clicker/index.php
+!/la-bo.work/teach/clicker/result.php
+!/la-bo.work/teach/inventory/index.php
+!/la-bo.work/teach/inventory/result.php
+!/la-bo.work/teach/board/index.php
+!/la-bo.work/teach/board/screen.php

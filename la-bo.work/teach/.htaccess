@@ -1,0 +1,4 @@
+# 画面の部品（_で始まるファイル）と、設定ファイル（.で始まるファイル）は、直接開けないようにする
+<FilesMatch "^[._]">
+    Require all denied
+</FilesMatch>
